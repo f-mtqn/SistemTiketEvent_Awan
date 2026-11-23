@@ -35,10 +35,7 @@ orders: dict[int, dict] = {
     3: {"id": 3, "pembeli_id": 3, "event_id": 1, "jumlah": 3, "status": "pending", "total_harga": 450000},
 }
 
-# Adjust stok to match seed orders (stok already reflects sold tickets)
-# Jazz Nite: seed stok 200 sudah dikurangi 5 (order 1: 2 + order 3: 3)
 events[1]["stok"] = 195
-# Tech Summit: seed stok 50 sudah dikurangi 1 (order 2: 1)
 events[2]["stok"] = 49
 
 _event_counter = 4
@@ -321,7 +318,6 @@ def delete_order(order_id: int):
     o = orders.get(order_id)
     if not o:
         raise HTTPException(404, "Pesanan tidak ditemukan")
-    # Kembalikan stok hanya jika bukan batal
     if o["status"] != "batal":
         e = events.get(o["event_id"])
         if e:

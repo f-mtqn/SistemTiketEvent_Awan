@@ -17,7 +17,8 @@ Tiket/
 │       ├── events.js    # Halaman Event (list + form + detail)
 │       ├── buyers.js    # Halaman Pembeli (list + form + detail)
 │       ├── orders.js    # Halaman Pesanan (list + beli + ubah)
-│       └── app.js       # Router / navigasi sidebar
+│       ├── app.js       # Router / navigasi sidebar
+│       └── scalability.html # Simulasi skalabilitas vertical/horizontal (standalone)
 └── run.bat              # Script jalankan server (Windows)
 ```
 
@@ -40,6 +41,13 @@ http://localhost:8000
 ```
 
 > Data kembali ke seed awal setiap kali server di-restart (tidak ada database).
+
+## Halaman Tambahan
+
+- **Simulasi Skalabilitas**: `http://localhost:8000/static/scalability.html`
+  - Demo interaktif **Vertical Scalability** (scale-up/down, tier server, simulasi downtime/restart, batas hardware/SPOF).
+  - Demo interaktif **Horizontal Scalability** (load balancer, scale-out/in, zero downtime, distribusi beban, fault tolerance).
+  - Termasuk tabel perbandingan vertical vs horizontal. File ini standalone dan tidak masuk menu sidebar aplikasi utama.
 
 ## Entitas & Endpoint
 
